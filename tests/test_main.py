@@ -86,3 +86,21 @@ def test_cors_allows_scinq_but_not_other_sites():
     })
     assert allowed.headers.get("access-control-allow-origin") == "https://scinq.in"
     assert "access-control-allow-origin" not in blocked.headers
+
+
+def test_widget_files_are_served():
+    for name in ("chat.js", "chat.css", "demo.html"):
+        assert client.get(f"/widget/{name}").status_code == 200
+
+
+def test_one_turn_too_many_gets_friendly_message():
+    messages = []
+    for i in range(15):
+        messages.append({"role": "user", "content": f"q{i}"})
+        messages.append({"role": "assistant", "content": f"a{i}"})
+    messages.append({"role": "user", "content": "one more"})
+
+    response = client.post("/chat", json={"messages": messages})
+
+    assert response.status_code == 400
+    assert "new chat" in response.json()["detail"]

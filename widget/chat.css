@@ -1,0 +1,274 @@
+/*
+ * Styles for the SCINQ chat widget. Loaded inside the widget's shadow DOM,
+ * so nothing here affects the shop's theme.
+ * Change the brand colours in the :host block below.
+ */
+:host {
+  --scinq-accent: #2f2a24;        /* buttons, user bubbles */
+  --scinq-accent-text: #fffdf5;
+  --scinq-cream: #fffbea;         /* header and page tint (from the SCINQ menu) */
+  --scinq-bot-bubble: #f3efe4;
+  --scinq-text: #2b2b2b;
+  --scinq-muted: #6b665d;
+  --scinq-border: #e4dfd2;
+  --scinq-error: #9b2c2c;
+
+  all: initial;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--scinq-text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---- Floating round button -------------------------------------------- */
+.launcher {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  width: 58px;
+  height: 58px;
+  border: none;
+  border-radius: 50%;
+  background: var(--scinq-accent);
+  color: var(--scinq-accent-text);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.launcher svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+.launcher:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid #c9a227;
+  outline-offset: 2px;
+}
+
+/* ---- Chat window ------------------------------------------------------- */
+.panel {
+  position: fixed;
+  right: 20px;
+  bottom: 90px;
+  z-index: 2147483000;
+  width: 370px;
+  height: min(580px, calc(100vh - 120px));
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--scinq-border);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 12px 12px 16px;
+  background: var(--scinq-cream);
+  border-bottom: 1px solid var(--scinq-border);
+}
+
+.title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.title span {
+  font-size: 12px;
+  color: var(--scinq-muted);
+}
+
+.icon {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--scinq-text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* ---- Messages ---------------------------------------------------------- */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 9px 13px;
+  border-radius: 14px;
+  white-space: pre-wrap;     /* keep the bot's line breaks */
+  overflow-wrap: anywhere;   /* long links don't overflow */
+}
+
+.msg.assistant {
+  align-self: flex-start;
+  background: var(--scinq-bot-bubble);
+  border-bottom-left-radius: 4px;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--scinq-accent);
+  color: var(--scinq-accent-text);
+  border-bottom-right-radius: 4px;
+}
+
+.msg.error {
+  color: var(--scinq-error);
+}
+
+.msg a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Three bouncing dots while waiting for the first words. */
+.msg.typing::after {
+  content: "● ● ●";
+  letter-spacing: 2px;
+  color: var(--scinq-muted);
+  animation: scinq-pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes scinq-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ---- Quick-question buttons -------------------------------------------- */
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 10px;
+}
+
+.quick:empty {
+  display: none;
+}
+
+.quick button {
+  border: 1px solid var(--scinq-accent);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--scinq-accent);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.quick button:hover {
+  background: var(--scinq-cream);
+}
+
+/* ---- Typing box -------------------------------------------------------- */
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--scinq-border);
+}
+
+textarea {
+  flex: 1;
+  resize: none;
+  border: 1px solid var(--scinq-border);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font: inherit;
+  color: inherit;
+  max-height: 120px;
+}
+
+.send {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--scinq-accent);
+  color: var(--scinq-accent-text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.send svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.send:disabled,
+textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 14px 10px;
+  font-size: 12px;
+  color: var(--scinq-muted);
+}
+
+footer a {
+  color: var(--scinq-accent);
+  font-weight: 600;
+}
+
+/* ---- Phones: chat fills the screen ------------------------------------- */
+@media (max-width: 480px) {
+  .panel {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+  }
+
+  .launcher.open {
+    display: none; /* the close (×) button is used instead */
+  }
+
+  textarea {
+    font-size: 16px; /* stops iPhones zooming in when typing */
+  }
+}

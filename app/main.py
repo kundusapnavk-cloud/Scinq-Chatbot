@@ -8,11 +8,13 @@ the customer sees the reply appear word by word instead of waiting.
 import json
 import logging
 import time
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app import config
@@ -37,6 +39,10 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
+# Serve the chat widget files, so /widget/demo.html works on your laptop.
+WIDGET_DIR = Path(__file__).resolve().parent.parent / "widget"
+app.mount("/widget", StaticFiles(directory=WIDGET_DIR), name="widget")
+
 
 class ChatMessage(BaseModel):
     role: Literal["user", "assistant"]
@@ -45,7 +51,8 @@ class ChatMessage(BaseModel):
 
 class ChatRequest(BaseModel):
     # The whole conversation so far, oldest first. The last one is the new question.
-    messages: list[ChatMessage] = Field(min_length=1, max_length=2 * config.MAX_TURNS)
+    # (+1 so a chat that is one turn too long gets the friendly "too long" message.)
+    messages: list[ChatMessage] = Field(min_length=1, max_length=2 * config.MAX_TURNS + 1)
 
 
 @app.get("/health")

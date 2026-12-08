@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCINQ chat widget – demo</title>
+  <style>
+    body { margin: 0; font-family: Georgia, serif; background: #fffbea; color: #2b2b2b; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font-weight: normal; }
+    code { background: #f3efe4; padding: 2px 6px; border-radius: 4px; }
+    /* A theme rule like this would break most widgets. It can't reach ours. */
+    button { background: hotpink !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SCINQ chat widget – demo page</h1>
+    <p>This page pretends to be the shop. Click the round chat button in the bottom-right corner.</p>
+    <p>It talks to the bot server that is serving this page. Start the server with
+      <code>USE_FAKE_MODEL=1</code> for free fake answers, or without it for real answers from Bedrock.</p>
+    <p>On Shopify, the same widget is added with one line just before <code>&lt;/body&gt;</code>:</p>
+    <p><code>&lt;script src=".../chat.js" data-api-url="https://YOUR-BOT-URL" defer&gt;&lt;/script&gt;</code></p>
+    <p><button type="button">A theme button (pink on purpose)</button></p>
+  </main>
+
+  <!-- No data-api-url here: the page and the bot come from the same server. -->
+  <script src="chat.js" defer></script>
+</body>
+</html>

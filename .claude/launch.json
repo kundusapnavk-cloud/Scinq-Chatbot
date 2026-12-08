@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "scinq-fake",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set USE_FAKE_MODEL=1&& .venv\\Scripts\\python.exe -m uvicorn app.main:app --port 8001"],
+      "port": 8001
+    }
+  ]
+}
