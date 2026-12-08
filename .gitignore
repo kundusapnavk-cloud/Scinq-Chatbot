@@ -19,3 +19,9 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Claude app settings
+.claude/
+
+# Claude app settings
+.claude/
