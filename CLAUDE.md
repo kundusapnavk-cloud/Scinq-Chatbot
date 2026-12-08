@@ -87,9 +87,10 @@ scinq-chatbot/
 ```
 
 ## Commands (fill in as we build)
-- Run locally: `uvicorn app.main:app --reload`
-- Tests: `pytest`
+- Run locally: `python -m uvicorn app.main:app --reload`
+- Tests: `python -m pytest`
 - Evals: `python evals/run_evals.py`
+- Note: Windows blocks `.exe` scripts in .venv (pip, pytest, uvicorn), so always run them as `python -m <tool>`.
 - Build/deploy: `sam build && sam deploy --guided` (ask me first)
 
 ## Definition of done for v1
