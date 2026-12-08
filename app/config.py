@@ -27,3 +27,22 @@ MAX_HISTORY_MESSAGES = 6
 
 # Longest message a customer may send, in characters.
 MAX_MESSAGE_CHARS = 500
+
+# Most customer messages allowed in one conversation.
+MAX_TURNS = 15
+
+# Websites allowed to call the bot from a browser (CORS), comma-separated.
+# Add the Shopify store domain (e.g. https://your-store.myshopify.com) when you know it.
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", "https://scinq.in,https://www.scinq.in").split(",")
+    if origin.strip()
+]
+
+# Also allow http://localhost:<any port>, for testing on your laptop.
+# Set ALLOW_LOCALHOST=0 on Lambda so only the real websites can use the bot.
+ALLOW_LOCALHOST = os.getenv("ALLOW_LOCALHOST", "1") == "1"
+
+# USE_FAKE_MODEL=1 sends a pretend answer instead of calling Bedrock.
+# Handy for building the widget without AWS (and without cost).
+USE_FAKE_MODEL = os.getenv("USE_FAKE_MODEL", "0") == "1"

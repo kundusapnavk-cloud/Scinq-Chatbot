@@ -20,7 +20,8 @@ Not in v1: order lookup, payments, collecting personal data, user accounts.
 
 ## Safety rules for the bot (must be in the system prompt and tested)
 - Answer **only** from the knowledge base. If the answer isn't there, say so and give support@scinq.in.
-- No medical advice and no diagnosing skin conditions. For rashes, allergies, pregnancy, medication or skin conditions → "please consult a dermatologist".
+- No medical advice and no diagnosing skin conditions. For rashes, allergies, medication or skin conditions → "please consult a dermatologist". For pregnancy/breastfeeding → "We don't currently make a pregnancy or breastfeeding claim. Please consult your doctor before use."
+- Every statistic gets an asterisk and its footnote (see knowledge/products.md). Never make up or hand out discount codes.
 - Never promise results or add claims that are not on Scinq's website.
 - Always recommend a patch test for sensitive skin.
 - Keep answers short: under ~120 words unless the user asks for more.

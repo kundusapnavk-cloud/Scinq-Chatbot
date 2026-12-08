@@ -9,7 +9,8 @@ Called a "Skin-Biosurfacer". It works to restore cell communication by stimulati
 Source study: Active Beauty – Givaudan.
 
 ## Neurophroline™ (in the Night Cream)
-A neuro-active ingredient (from Tephrosia purpurea seed) that works beneath the skin to neutralise stress-induced damage and restore visible calm. It eases cortisol build-up, boosts the skin's natural defence and promotes a calm, relaxed state, leading to radiant, resilient skin. In a clinical study under high-pollution conditions, Neurophroline™ improved luminosity by 57%.
+A neuro-active ingredient (from Tephrosia purpurea seed) that works beneath the skin to neutralise stress-induced damage and restore visible calm. It eases cortisol build-up, boosts the skin's natural defence and promotes a calm, relaxed state, leading to radiant, resilient skin. In a clinical study under high-pollution conditions, Neurophroline™ improved luminosity by 57%*.
+*Results based on clinical testing of Neurophroline™. Individual results may vary.
 Source study: Active Beauty – Givaudan.
 
 ## Hydagen® Aquaporin (in both creams)
@@ -27,4 +28,4 @@ From hyaluronic acid to witch hazel, sea buckthorn to licorice, each supporting 
 - **Panthenol** (Night Cream): strengthens the skin barrier and boosts hydration.
 
 ## Fragrance
-Both creams contain an essential oil-based fragrance, chosen to calm and activate the senses. Customers with sensitive skin or fragrance sensitivity should do a patch test first.
+Both creams contain an essential oil-based fragrance: uplifting in the Day Cream, calming in the Night Cream. There is no fragrance-free option. Customers with sensitive skin or fragrance sensitivity should do a patch test first.

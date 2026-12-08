@@ -18,13 +18,13 @@ SCINQ started from one observation: skin shows stress long before it shows age. 
 ## What sets SCINQ apart
 1. Leaders in mind-skin science: the formulas go beyond surface care, easing stress while restoring balance and radiance.
 2. Science-backed care: the formulas use neurocosmetic bio-actives (Neurobiox™ in the Day Cream, Neurophroline™ in the Night Cream). They are enhanced with essential oil-based fragrances known to calm the senses.
-3. Conscious beauty: the products are cruelty free and dermatologically tested, contain no harmful chemicals, and limit microplastics by working with plant-derived bio-actives. Packaging is eco-responsible.
+3. Conscious beauty: the products are vegan, cruelty free and dermatologically tested, with no added sulphates or parabens. They limit microplastics by working with plant-derived bio-actives. Packaging is eco-responsible. Made in India.
 
 ## Science and safety
-Every SCINQ product is described as clinically tested, pH-balanced, and consciously crafted for skin and planet.
+SCINQ products are pH-balanced and consciously crafted for skin and planet. The clinical figures SCINQ quotes come from studies of its key ingredients; trials of the finished creams are planned and ongoing.
 
 ## Website pages
 The website has these pages: Home, Products, Formula Lab (the science and ingredients), About, Contact Us.
 
-## Newsletter offer
-Customers who sign up to the SCINQ community (email sign-up on the website) get 10% off and hear first about skin-science news, special offers and events.
+## Where to buy
+SCINQ is sold only on www.scinq.in.
