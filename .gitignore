@@ -1,0 +1,21 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# AWS SAM build output
+.aws-sam/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

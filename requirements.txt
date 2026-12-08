@@ -1,0 +1,13 @@
+# Web server
+fastapi==0.165.2            # the web framework for /health and /chat
+uvicorn[standard]==0.56.0   # runs the FastAPI app locally (and inside Lambda)
+
+# AWS
+boto3==1.44.20              # talks to Bedrock and DynamoDB
+
+# Evals and tests
+pyyaml==6.0.4               # reads evals/questions.yaml
+pytest==9.2.0               # runs the tests in tests/
+httpx==0.29.0               # needed by FastAPI's TestClient in tests
+
+# Install with:  python -m pip install -r requirements.txt
